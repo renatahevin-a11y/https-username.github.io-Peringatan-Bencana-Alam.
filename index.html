@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peringatan Bencana Alam - Real-Time Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><i class="fa-solid fa-cloud-bolt"></i> Peringatan Bencana Alam</div>
+        <div class="nav-controls">
+            <button id="theme-toggle" class="nav-button" aria-label="Ganti Tema">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <div class="status-indicator">
+                <span class="dot live-dot"></span> Sistem Aktif
+            </div>
+        </div>
+    </nav>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker__item"><i class="fa-solid fa-triangle-exclamation"></i> SISTEM MULTI-BENCANA: Menampilkan Gempa BMKG, Banjir, dan Aktivitas Vulkanik.</div>
+            <div class="ticker__item"><i class="fa-solid fa-rss"></i> Data Gempa BMKG diupdate setiap 5 menit. Gunakan Layer Control di peta untuk memilih data.</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="card glass">
+                <h3><i class="fa-solid fa-circle-info"></i> Status Gempa BMKG</h3>
+                <div id="bmkg-status" class="alert-box warning">
+                    <h4><i class="fa-solid fa-spinner fa-spin"></i> Memuat Data...</h4>
+                    <p>Sedang mengambil data dari BMKG.</p>
+                </div>
+            </div>
+
+            <div class="card glass">
+                <h3><i class="fa-solid fa-location-dot"></i> Lokasi Anda</h3>
+                <p id="user-location-info">Mencari lokasi...</p>
+            </div>
+            
+            <div class="card glass stats">
+                <div>
+                    <h2 id="gempa-count">-</h2>
+                    <p>Gempa Terkini</p>
+                </div>
+                <div>
+                    <h2 id="max-mag">-</h2>
+                    <p>Magnitudo Max</p>
+                </div>
+            </div>
+
+            <div class="card glass status-update">
+                <p id="last-update" style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 10px;">Terakhir update: -</p>
+                <button id="fly-to-newest-gempa" class="nav-button" disabled>
+                    <i class="fa-solid fa-location-crosshairs"></i> Terbang ke Gempa Terbaru
+                </button>
+            </div>
+            <div class="card glass">
+                <h3><i class="fa-solid fa-water"></i> Status Banjir Lokal</h3>
+                <div id="banjir-status" class="alert-box info">
+                    <h4><i class="fa-solid fa-water"></i> Belum ada data bahaya</h4>
+                    <p>Periksa peta untuk status di Bangka Belitung.</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="card glass map-container">
+                <div id="map"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="alert-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modal-header">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h2>PERINGATAN KRITIS!</h2>
+            </div>
+            <div id="modal-body">
+                <p><strong>Lokasi:</strong> <span id="modal-location"></span></p>
+                <p><strong>Jenis Bencana:</strong> <span id="modal-type"></span></p>
+                <p><strong>Detail:</strong> <span id="modal-detail"></span></p>
+                <small style="color: #64748b; margin-top: 15px; display: block;">Informasi ini muncul karena adanya kejadian dengan status Bahaya (Kritis) di peta.</small>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
